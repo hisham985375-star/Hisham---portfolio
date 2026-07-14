@@ -3,6 +3,13 @@ import { motion } from 'framer-motion';
 
 const projects = [
   {
+    title: 'Edex Habit Tracker',
+    link: 'https://edex-habit-tracker.vercel.app',
+    role: 'Full Stack Developer',
+    description: 'Developed an interactive habit tracking application demonstrating modern UI components, tracking metrics, and state management.',
+    tags: ['React', 'Tailwind', 'State Management']
+  },
+  {
     title: 'Kerala Startup Carnival',
     link: 'https://keralastartupcarnival.com/',
     role: 'Technical Operations Coordinator',

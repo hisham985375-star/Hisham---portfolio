@@ -128,6 +128,14 @@ export default function Hero({ videoRef }) {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
+                <a href="https://edex-habit-tracker.vercel.app" target="_blank" rel="noreferrer" className="group block p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)]">
+                  <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff2a2a] transition-colors">Edex Habit Tracker</h4>
+                  <p className="text-white/40 text-sm font-mono leading-relaxed mb-6">Interactive habit tracking application demonstrating modern UI components.</p>
+                  <div className="text-white text-sm uppercase tracking-widest font-bold flex items-center">
+                    Visit Site <span className="ml-2 text-[#ff2a2a] group-hover:translate-x-2 transition-transform">→</span>
+                  </div>
+                </a>
+
                 <a href="https://nazalgrowthcircle.vercel.app/" target="_blank" rel="noreferrer" className="group block p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)]">
                   <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff2a2a] transition-colors">Nazal Growth Circle</h4>
                   <p className="text-white/40 text-sm font-mono leading-relaxed mb-6">Live website demonstrating modern UI/UX principles and interactive design.</p>
