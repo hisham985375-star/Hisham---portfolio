@@ -3,6 +3,20 @@ import { motion } from 'framer-motion';
 
 const projects = [
   {
+    title: 'EDEX Life School - Admission Portal',
+    link: 'https://admission.edexlifeschool.com/',
+    role: 'Full Stack Web Developer',
+    description: 'Developed the official admission website for the institution featuring online student registrations, secure payment integration, and interactive student testimonials.',
+    tags: ['React', 'Payment Integration', 'Education', 'Full Stack']
+  },
+  {
+    title: 'Udaya Cycles',
+    link: 'https://udaya-cycles.onrender.com/',
+    role: 'Full Stack Web Developer',
+    description: 'Designed and built an e-commerce cycle web platform for Udaya, featuring modern product catalog browsing, bicycle specifications, and an intuitive shopping experience.',
+    tags: ['E-Commerce', 'React', 'Full Stack', 'Web Development']
+  },
+  {
     title: 'Edex Habit Tracker',
     link: 'https://edex-habit-tracker.vercel.app',
     role: 'Full Stack Developer',
@@ -71,7 +85,7 @@ export default function Projects() {
           <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-6 py-2 rounded-full">
             <span className="w-2 h-2 rounded-full bg-[#ff2a2a] animate-pulse"></span>
             <p className="text-white/70 font-mono text-xs tracking-widest uppercase">
-              Click the headings to know more
+              Click the cards or links to visit live websites
             </p>
           </div>
         </motion.div>
@@ -87,32 +101,49 @@ export default function Projects() {
             <motion.div 
               key={i} 
               variants={item}
-              className="bg-black border border-white/10 rounded-2xl p-8 hover:border-[#ff2a2a]/50 transition-colors duration-300 group"
+              className="bg-black border border-white/10 rounded-2xl p-8 hover:border-[#ff2a2a]/50 transition-colors duration-300 group flex flex-col justify-between"
             >
-              <div className="flex justify-between items-start mb-6">
-                {project.link ? (
-                  <a href={project.link} target="_blank" rel="noreferrer" className="text-2xl font-bold uppercase tracking-wide hover:text-[#ff2a2a] transition-colors cursor-pointer block">
-                    {project.title}
-                  </a>
-                ) : (
-                  <h3 className="text-2xl font-bold uppercase tracking-wide group-hover:text-[#ff2a2a] transition-colors">
-                    {project.title}
-                  </h3>
-                )}
-                <span className="text-4xl font-black text-white/10 group-hover:text-white/20 transition-colors">0{i + 1}</span>
+              <div>
+                <div className="flex justify-between items-start mb-6">
+                  {project.link ? (
+                    <a href={project.link} target="_blank" rel="noreferrer" className="text-2xl font-bold uppercase tracking-wide hover:text-[#ff2a2a] transition-colors cursor-pointer block pr-4">
+                      {project.title}
+                    </a>
+                  ) : (
+                    <h3 className="text-2xl font-bold uppercase tracking-wide group-hover:text-[#ff2a2a] transition-colors pr-4">
+                      {project.title}
+                    </h3>
+                  )}
+                  <span className="text-4xl font-black text-white/10 group-hover:text-white/20 transition-colors">0{i + 1}</span>
+                </div>
+                <p className="text-[#ffcccc] font-mono text-sm tracking-widest uppercase mb-4">
+                  {project.role}
+                </p>
+                <p className="text-white/60 leading-relaxed mb-8">
+                  {project.description}
+                </p>
               </div>
-              <p className="text-[#ffcccc] font-mono text-sm tracking-widest uppercase mb-4">
-                {project.role}
-              </p>
-              <p className="text-white/60 leading-relaxed mb-8">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map(tag => (
-                  <span key={tag} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/80">
-                    {tag}
-                  </span>
-                ))}
+
+              <div>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/80">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {project.link && (
+                  <a 
+                    href={project.link} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="inline-flex items-center text-xs font-mono tracking-widest uppercase text-white/70 hover:text-[#ff2a2a] transition-colors pt-4 border-t border-white/5 w-full justify-between"
+                  >
+                    <span>Visit Live Site</span>
+                    <span className="text-[#ff2a2a] group-hover:translate-x-1 transition-transform">↗</span>
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}

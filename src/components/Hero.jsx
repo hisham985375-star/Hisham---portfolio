@@ -108,50 +108,94 @@ export default function Hero({ videoRef }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setShowWorkModal(false)}
           >
             <motion.div 
-              className="bg-[#111111] border border-white/10 p-8 md:p-12 rounded-[2rem] max-w-3xl w-full relative shadow-[0_0_50px_rgba(255,42,42,0.15)]"
+              className="bg-[#111111] border border-white/10 p-6 md:p-10 rounded-[2rem] max-w-4xl w-full relative shadow-[0_0_50px_rgba(255,42,42,0.15)] max-h-[88vh] overflow-y-auto"
               initial={{ scale: 0.9, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 30 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
             >
               <button 
                 onClick={() => setShowWorkModal(false)}
-                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors z-10"
+                aria-label="Close modal"
               >
                 ✕
               </button>
               
               <h3 className="text-3xl md:text-4xl font-black text-white uppercase tracking-widest mb-2">Selected Works</h3>
-              <p className="text-white/50 font-mono text-sm tracking-widest mb-10">CLICK TO VISIT LIVE SITES</p>
+              <p className="text-white/50 font-mono text-sm tracking-widest mb-8">CLICK TO VISIT LIVE SITES</p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <a href="https://edex-habit-tracker.vercel.app" target="_blank" rel="noreferrer" className="group block p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)]">
-                  <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff2a2a] transition-colors">Edex Habit Tracker</h4>
-                  <p className="text-white/40 text-sm font-mono leading-relaxed mb-6">Interactive habit tracking application demonstrating modern UI components.</p>
-                  <div className="text-white text-sm uppercase tracking-widest font-bold flex items-center">
-                    Visit Site <span className="ml-2 text-[#ff2a2a] group-hover:translate-x-2 transition-transform">→</span>
-                  </div>
-                </a>
-
-                <a href="https://nazalgrowthcircle.vercel.app/" target="_blank" rel="noreferrer" className="group block p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)]">
-                  <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff2a2a] transition-colors">Nazal Growth Circle</h4>
-                  <p className="text-white/40 text-sm font-mono leading-relaxed mb-6">Live website demonstrating modern UI/UX principles and interactive design.</p>
-                  <div className="text-white text-sm uppercase tracking-widest font-bold flex items-center">
-                    Visit Site <span className="ml-2 text-[#ff2a2a] group-hover:translate-x-2 transition-transform">→</span>
-                  </div>
-                </a>
-
-                <a href="https://truekart.lovable.app/" target="_blank" rel="noreferrer" className="group block p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)]">
-                  <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-[#ff2a2a] transition-colors">TrueKart</h4>
-                  <p className="text-white/40 text-sm font-mono leading-relaxed mb-6">Full-scale e-commerce platform showcasing product management and sales flows.</p>
-                  <div className="text-white text-sm uppercase tracking-widest font-bold flex items-center">
-                    Visit Site <span className="ml-2 text-[#ff2a2a] group-hover:translate-x-2 transition-transform">→</span>
-                  </div>
-                </a>
-
+                {[
+                  {
+                    title: 'EDEX Life School',
+                    subtitle: 'Admission Portal & Fee Payment System',
+                    url: 'https://admission.edexlifeschool.com/',
+                    tag: 'Admission & Payments',
+                    description: 'Admission website for an educational institution including student application workflows, online fee payment integration, and student video testimonials.'
+                  },
+                  {
+                    title: 'Udaya Cycles',
+                    subtitle: 'E-Commerce Cycle Website',
+                    url: 'https://udaya-cycles.onrender.com/',
+                    tag: 'E-Commerce Platform',
+                    description: 'E-commerce cycle website created for Udaya, featuring modern bicycle catalog showcase, product specifications, and an intuitive shopping experience.'
+                  },
+                  {
+                    title: 'Edex Habit Tracker',
+                    subtitle: 'Productivity Web App',
+                    url: 'https://edex-habit-tracker.vercel.app',
+                    tag: 'Web Application',
+                    description: 'Interactive habit tracking application demonstrating modern UI components, tracking metrics, and state management.'
+                  },
+                  {
+                    title: 'Nazal Growth Circle',
+                    subtitle: 'Digital Brand Experience',
+                    url: 'https://nazalgrowthcircle.vercel.app/',
+                    tag: 'Interactive Web',
+                    description: 'Live website demonstrating modern UI/UX principles, engaging layout, and interactive digital design.'
+                  },
+                  {
+                    title: 'TrueKart',
+                    subtitle: 'Online Retail Store',
+                    url: 'https://truekart.lovable.app/',
+                    tag: 'E-Commerce Store',
+                    description: 'Full-scale e-commerce platform showcasing product catalog management, cart flows, and sales operations.'
+                  }
+                ].map((work, idx) => (
+                  <a 
+                    key={work.title}
+                    href={work.url} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="group block p-6 md:p-8 border border-white/10 rounded-2xl hover:border-[#ff2a2a] bg-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,42,42,0.2)] flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#ff2a2a]">
+                          {work.tag}
+                        </span>
+                        <span className="text-xs font-mono text-white/30">0{idx + 1}</span>
+                      </div>
+                      <h4 className="text-xl md:text-2xl font-bold text-white mb-1 group-hover:text-[#ff2a2a] transition-colors">
+                        {work.title}
+                      </h4>
+                      <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-3">
+                        {work.subtitle}
+                      </p>
+                      <p className="text-white/60 text-sm font-sans leading-relaxed mb-6">
+                        {work.description}
+                      </p>
+                    </div>
+                    <div className="text-white text-xs uppercase tracking-widest font-bold flex items-center font-mono pt-4 border-t border-white/5">
+                      Visit Live Site <span className="ml-2 text-[#ff2a2a] group-hover:translate-x-2 transition-transform">→</span>
+                    </div>
+                  </a>
+                ))}
               </div>
             </motion.div>
           </motion.div>
@@ -166,6 +210,7 @@ export default function Hero({ videoRef }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setShowContactModal(false)}
           >
             <motion.div 
               className="bg-[#111111] border border-white/10 p-8 md:p-12 rounded-[2rem] max-w-xl w-full relative shadow-[0_0_50px_rgba(255,42,42,0.15)]"
@@ -173,6 +218,7 @@ export default function Hero({ videoRef }) {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 30 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
             >
               <button 
                 onClick={() => setShowContactModal(false)}
